@@ -101,10 +101,17 @@ const CONFIG = {
   ],
   experiences: [
     {
+      company: 'GoShorty',
+      position: 'Senior Mobile Engineer',
+      from: 'Sep 2026',
+      to: 'Present',
+      companyLink: 'https://goshorty.co.uk',
+    },
+    {
       company: 'hedgehog lab',
       position: 'Senior Mobile Engineer',
       from: 'Jan 2025',
-      to: 'Present',
+      to: 'Aug 2026',
       companyLink: 'https://hedgehoglab.com',
     },
     {
