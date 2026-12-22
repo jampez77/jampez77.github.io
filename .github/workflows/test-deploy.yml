@@ -1,39 +1,20 @@
 name: Test Deployment
-
 on:
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   test-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
         with:
-          node-version: 20.x
-          cache: 'npm'
-
-      - name: Restore cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            **/node_modules
-          key: ${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run lint
-        run: npm run lint
-
-      - name: Run prettier
-        run: npm run prettier
-
-      - name: Build
-        run: npm run build
-        env:
-          CI: ''
+          persist-credentials: false
+      - name: Check links, assets and metadata on each supported domain
+        run: |
+          for host in jampez77.github.io www.jampez.uk jampez.uk; do
+            python3 .github/scripts/portfolio_pages.py "https://$host" "$RUNNER_TEMP/$host"
+          done
